@@ -92,8 +92,7 @@ pub fn dictionary(initial: Option<String>) -> impl Widget {
                                 let id = string(&v, "id");
                                 view().class("history-row").fill((
                                     nav(word.clone(), dictionary_path(&word)),
-                                    danger_button()
-                                        .label("删除")
+                                    history_delete_button(&word)
                                         .enabled(history.busy.map(|b| !*b))
                                         .on_press(move || {
                                             history_epoch.revise(|n| *n += 1);
@@ -148,6 +147,44 @@ pub fn dictionary(initial: Option<String>) -> impl Widget {
             ))
             .build(scope)
     })
+}
+fn history_delete_button(word: &str) -> sapid::ActionIcon {
+    use glory::render::{GraphicPoint as Point, GraphicProps, GraphicStroke, PathCommand as Path};
+    let theme = theme::orange();
+    sapid::action_icon(format!("删除 {word} 的查词记录"))
+        .theme(theme.clone())
+        .class("history-delete")
+        .variant(sapid::ActionIconVariant::Subtle)
+        .icon(
+            glory::ui::graphic()
+                .drawing(GraphicProps {
+                    width: 24.,
+                    height: 24.,
+                    commands: vec![
+                        Path::Move(Point::new(3., 6.)),
+                        Path::Line(Point::new(21., 6.)),
+                        Path::Move(Point::new(9., 6.)),
+                        Path::Line(Point::new(9., 3.)),
+                        Path::Line(Point::new(15., 3.)),
+                        Path::Line(Point::new(15., 6.)),
+                        Path::Move(Point::new(5., 6.)),
+                        Path::Line(Point::new(6., 21.)),
+                        Path::Line(Point::new(18., 21.)),
+                        Path::Line(Point::new(19., 6.)),
+                        Path::Move(Point::new(10., 10.)),
+                        Path::Line(Point::new(10., 17.)),
+                        Path::Move(Point::new(14., 10.)),
+                        Path::Line(Point::new(14., 17.)),
+                    ],
+                    stroke: Some(GraphicStroke {
+                        color: theme.danger,
+                        width: 1.75,
+                        cap: glory::render::StrokeCap::Round,
+                    }),
+                    ..Default::default()
+                })
+                .style(Style::new().width(Length::Px(18.)).height(Length::Px(18.))),
+        )
 }
 fn local_history(entries: Vec<Value>, history: Resource) {
     let data = json!(entries);

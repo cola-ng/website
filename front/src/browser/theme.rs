@@ -8,6 +8,7 @@ fn rgb(hex: u32) -> Color {
 pub fn orange() -> sapid::Theme {
     let mut theme = sapid::Theme::blue_light();
     theme.name = "colang".into();
+    theme.radius = 4.;
     theme.canvas = rgb(0xfffbf7);
     theme.foreground = rgb(0x292524);
     theme.muted = rgb(0x78716c);
