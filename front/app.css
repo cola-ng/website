@@ -274,6 +274,9 @@ body { background: linear-gradient(125deg,#fff7ed,#fffbeb); }
 .dictionary-history .history-delete:hover:enabled, .dictionary-history .history-delete:focus-visible { background: var(--danger-soft) !important; }
 .dictionary-history .history-delete:active:enabled { background: #fee2e2 !important; }
 .dictionary-history .history-delete:disabled { opacity: .45; }
+@media (hover: hover) and (pointer: fine) {
+  .dictionary-history .history-row:not(:hover):not(:focus-within) .history-delete { opacity: 0; pointer-events: none; }
+}
 .dictionary-empty { min-height: 280px; justify-content: center; align-items: center; color: var(--muted); text-align: center; }
 .word-card { max-width: none; }
 .dictionary-result { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
