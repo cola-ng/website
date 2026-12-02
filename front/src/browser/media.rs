@@ -9,6 +9,8 @@ extern "C" {
     fn watch_media(query: &str, callback: &js_sys::Function) -> js_sys::Function;
     #[wasm_bindgen(catch, js_name = copyText)]
     async fn clipboard_text(text: &str) -> std::result::Result<(), JsValue>;
+    #[wasm_bindgen(js_name = fitDictionaryHistory)]
+    pub fn fit_dictionary_history() -> js_sys::Function;
     #[wasm_bindgen(js_name = followChat)]
     fn watch_chat() -> js_sys::Function;
     #[wasm_bindgen(js_name = cancelRecording)]

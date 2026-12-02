@@ -2,6 +2,10 @@ use super::*;
 
 pub fn dictionary(initial: Option<String>) -> impl Widget {
     widget(move |scope| {
+        let stop = media::fit_dictionary_history();
+        let _ = scope.on_cleanup(move || {
+            let _ = stop.call0(&JsValue::NULL);
+        });
         let query_value = scope.cage(initial.clone().unwrap_or_default());
         let result = Resource::new(scope);
         let history = Resource::new(scope);

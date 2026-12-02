@@ -266,11 +266,13 @@ body { background: linear-gradient(125deg,#fff7ed,#fffbeb); }
 .dictionary-tabs a[aria-current] { background: white; color: var(--accent-hover); box-shadow: 0 1px 4px #2925240c; font-weight: 600; }
 .dictionary-layout { display: grid; grid-template-columns: minmax(0,1fr) 200px; gap: 16px; align-items: start; }
 .dictionary-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.dictionary-history { position: sticky; top: 86px; padding: 16px; }
+.dictionary-history { gap: 2px; padding: 12px 16px; }
+.dictionary-history > h2 { margin-bottom: 4px; }
+.dictionary-history .history-row[hidden] { display: none; }
 .dictionary-history > .panel { padding: 0; border: none; box-shadow: none; }
 .dictionary-history .history-row { justify-content: space-between; flex-wrap: nowrap; }
-.dictionary-history .history-row > a { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.dictionary-history .history-delete { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; color: var(--danger) !important; border: none !important; }
+.dictionary-history .history-row > a { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dictionary-history .history-delete { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 2px !important; color: var(--danger) !important; border: none !important; }
 .dictionary-history .history-delete:hover:enabled, .dictionary-history .history-delete:focus-visible { background: var(--danger-soft) !important; }
 .dictionary-history .history-delete:active:enabled { background: #fee2e2 !important; }
 .dictionary-history .history-delete:disabled { opacity: .45; }
@@ -430,7 +432,7 @@ body:has(.chat-page) .footer { display: none; }
  .chat-composer { padding: 10px; } .chat-composer .recorder .muted { display: none; }
  .message { max-width: 95%; }
  .dictionary-layout,.translation-workspace { grid-template-columns: 1fr; }
- .dictionary-history { position: static; }
+
  .translation-options { grid-column: 1; grid-row: auto; }
  .translation-source textarea { min-height: 180px !important; }
  .review-modes { grid-template-columns: 1fr; }

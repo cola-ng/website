@@ -27,6 +27,53 @@ export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); }
   catch { throw new Error('未获得剪贴板权限，请选择译文后手动复制。'); }
 }
+export function fitDictionaryHistory() {
+  let frame;
+  const resize = new ResizeObserver(schedule);
+  const mutations = new MutationObserver(schedule);
+  function schedule() {
+    if (frame === undefined) frame = requestAnimationFrame(update);
+  }
+  function update() {
+    frame = undefined;
+    const panel = document.querySelector('.dictionary-history');
+    if (!panel) return;
+    const main = panel.closest('main');
+    const footer = document.querySelector('.footer');
+    const rows = [...panel.querySelectorAll('.history-row')];
+    if (!rows.length) return;
+    rows.forEach(row => { row.hidden = false; });
+    const gap = parseFloat(getComputedStyle(panel).rowGap);
+    const rowSpace = rows[0].getBoundingClientRect().height + gap;
+    const bounds = panel.getBoundingClientRect();
+    // Measure at the document's scroll origin so scrolling never reveals extra rows.
+    const top = bounds.top + scrollY;
+    const tail = parseFloat(getComputedStyle(main).paddingBottom) + (footer?.offsetHeight || 0);
+    const viewport = document.documentElement.clientHeight;
+    // On narrow screens history follows the definition and can begin below the fold.
+    const available = matchMedia('(max-width: 950px)').matches && top >= viewport
+      ? viewport - tail : viewport - top - tail;
+    const count = Math.max(0, rows.length - Math.ceil((bounds.height - available) / rowSpace));
+    rows.slice(count).forEach(row => { row.hidden = true; });
+  }
+  frame = requestAnimationFrame(() => {
+    frame = undefined;
+    const page = document.querySelector('.dictionary-page');
+    if (!page) return;
+    mutations.observe(page, {childList: true, subtree: true, characterData: true});
+    for (const element of [page, document.querySelector('.header'), document.querySelector('.footer')]) {
+      if (element) resize.observe(element);
+    }
+    update();
+  });
+  window.addEventListener('resize', schedule);
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('resize', schedule);
+    mutations.disconnect();
+    resize.disconnect();
+  };
+}
 export function followChat() {
   let feed, height=0, first, pinned=true, stopped=false;
   const onScroll=()=>{ pinned=feed.scrollHeight-feed.clientHeight-feed.scrollTop<80; };
